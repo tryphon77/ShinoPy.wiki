@@ -16,3 +16,10 @@ Pour faciliter la transition Python -> C, le programme délègue toute la partie
 De plus, j'essaie d'utiliser un style de codage plus facilement transposable au C (des classes sans méthodes, pas de dictionnaires ou de tuples). Les inconvénients sont : 
 * le programme est lent (à cause du système de planes/priorités). Ça pourrait être amélioré en utilisant PyOpenGL comme bibliothèque de base (plutôt que Pygame)
 * le code perd un peu en lisibilité (mais reste plus facile à lire qu'en C).
+
+## Architecture bas-niveau : GenePy
+
+## Architecture haut_niveau
+
+[[Objects]]
+[[TSprites]]
