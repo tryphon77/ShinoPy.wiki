@@ -19,7 +19,7 @@ De plus, j'essaie d'utiliser un style de codage plus facilement transposable au 
 
 ## Architecture bas-niveau : GenePy
 
-## Architecture haut_niveau
+## Architecture haut-niveau
 
-[[Objects]]
-[[TSprites]]
+* [[Objects]]
+* [[TSprites]]
