@@ -2,6 +2,16 @@
 
 ## Collisions Object / background
 
+Les collisions avec les décors sont gérées par un système de POI (Point Of Interest). 
+
+Chaque object, à tout moment, doit avoir deux attributs à jour : `front` et `back` : `front` doit pointer dans la direction vers laquelle l'object se déplace, et `back` dans l'autre.
+
+Par exemple, la collision avec le sol (pour les chutes) sera testée avec les points `(front, 1)` et `(back, 1)`.
+
+La collision avec un mur sera testée avec `(front + 1, 0)`. Il n'est pas nécessaire de tester `(back, 0)`.
+
+Attention : le sens de déplacement n'est pas forcément lié à l'orientation de l'object. Par exemple, lorsque l'object 1 est touché par un autre object 2, c'est le sens de déplacement de l'object 2 qui va donner celui de l'object 1 après collision. Cependant, l'object 1 garde l'orientation qu'il avait avant la collision.
+
 ## Collisions Object / Object
 
 Les collisions entre objects sont gérées par un classique système de box (alignées sur les axes). Il y a trois types de boxes :
