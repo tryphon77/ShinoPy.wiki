@@ -12,6 +12,8 @@ La collision avec un mur sera testée avec `(front + 1, 0)`. Il n'est pas néces
 
 Attention : le sens de déplacement n'est pas forcément lié à l'orientation de l'object. Par exemple, lorsque l'object 1 est touché par un autre object 2, c'est le sens de déplacement de l'object 2 qui va donner celui de l'object 1 après collision. Cependant, l'object 1 garde l'orientation qu'il avait avant la collision.
 
+À nettoyer : `is_flipped` doit être un attribut du TSprite, pas de l'Object. L'Object doit avoir un attribut `move_left` indépendant, sur lequel faire le test des `signate`.
+
 ## Collisions Object / Object
 
 Les collisions entre objects sont gérées par un classique système de box (alignées sur les axes). Il y a trois types de boxes :
