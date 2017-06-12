@@ -23,7 +23,14 @@ Un autre tableau `temporary_objects` sera initialisé vide, pour stocker les pro
 
 ### À l'apparition
 
-La méthode `activate` est exécutée. Elle a principalement pour mission d'intégrer l'objet dans les listes actives et de mettre à jour l'update_function.
+La méthode `activate` est exécutée. Elle a principalement pour mission d'intégrer l'objet dans les listes actives, de mettre à jour l'`update_function` et d'initialiser les flags.
+
+Il y a plusieurs listes :
+* `friend_objects` dont l'utilité semble discutable puisqu'elle ne contient que Musashi
+* `ennemy_objects` qui contient les objets persistants ennemis à l'écran
+* `friend_projectiles` qui contient les shuriken actifs
+* `ennemy_projectiles` qui contient les projectiles ennemis actifs
+* `all_objects` qui réunit les précédentes (peut-être y'a-t-il moyen de s'en passer ?) 
 
 ### À la destruction
 
@@ -36,6 +43,11 @@ Dans ce cas la méthode `release` est exécutée, dont la principale mission est
 ## Flags
 
 ### Liste des flags
+
+* INITIALIZED : True si `object.init()` a été exécuté. Permet surtout de savoir si une entrée dans les tableaux `persistent_objects` et `temporary_objects` est libre
+* ACTIVATED : True si `object.activate()` a été exécuté. `object.release()` le remet à False. Lorsqu'il est True, `object.update_function()` sera exécuté à chaque frame
+* DISPLAYABLE : True si l'objet a un sprite. Si c'est le cas, le sprite sera mis à jour. Certains objets n'ont pas de sprites (trous par exemple)
+* COLLIDABLE : True s'il faut gérer les collisions avec l'objet. Un objet peut être DISPLAYABLE mais pas COLLIDABLE (par exemple, la flèche "GO", mais aussi tout simplement un ennemi touché). Un objet peut être COLLIDABLE sans être DISPLAYABLE (trou, marqueur de fin de tableau), et là, va falloir voir comment on calcule les boxes.
 
 ### Quelques exemples
 
