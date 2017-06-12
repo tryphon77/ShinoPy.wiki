@@ -15,4 +15,28 @@ Lorsqu'un objet est visible, un [[TSprite]] lui est attaché, mais ce n'est pas 
 
 ## Cycle de vie
 
-Les objets sont d'abord lus à partir d'une table dans les données de niveaux, et stockés dans un tableau <persistent_objects>
+### Au début du tableau
+
+Les objets sont d'abord lus à partir d'une table dans les données de niveaux, et stockés dans un tableau `persistent_objects`. À chaque création, la méthode `init()` de l'objet est exécutée. C'est elle qui initialisera les champs, qui devra charger les patterns si l'objet est statique. 
+
+Un autre tableau `temporary_objects` sera initialisé vide, pour stocker les projectiles.
+
+### À l'apparition
+
+### À la destruction
+
+## Flags
+
+### Liste des flags
+
+### Quelques exemples
+
+#### Ennemi respawnable (punk)
+
+#### Saber
+
+#### Otage
+
+## Comment déterminer le prochain objet ?
+
+
