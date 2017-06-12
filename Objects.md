@@ -14,3 +14,5 @@ Lorsqu'un objet est visible, un [[TSprite]] lui est attaché, mais ce n'est pas 
 ## Méthodes
 
 ## Cycle de vie
+
+Les objets sont d'abord lus à partir d'une table dans les données de niveaux, et stockés dans un tableau <persistent_objects>
