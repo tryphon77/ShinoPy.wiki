@@ -23,7 +23,15 @@ Un autre tableau `temporary_objects` sera initialisé vide, pour stocker les pro
 
 ### À l'apparition
 
+La méthode `activate` est exécutée. Elle a principalement pour mission d'intégrer l'objet dans les listes actives et de mettre à jour l'update_function.
+
 ### À la destruction
+
+Elle a lieu lorsque l'objet sort du champ de jeu, ou, pour certains ennemis, lorsque l'état `death` est achevé. Dans ce cas, c'est `death_update` qui doit préciser l'exécution de `release`.
+
+Attention : les ennemis qui respawnent n'exécutent pas `release` en fin de `death_update`.
+
+Dans ce cas la méthode `release` est exécutée, dont la principale mission est de supprimer l'objet des listes, de tuer le sprite, et de réinitialiser les flags.
 
 ## Flags
 
