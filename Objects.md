@@ -32,6 +32,8 @@ Il y a plusieurs listes :
 * `ennemy_projectiles` qui contient les projectiles ennemis actifs
 * `all_objects` qui réunit les précédentes (peut-être y'a-t-il moyen de s'en passer ?) 
 
+`all_objects` est parcourue pour mettre à jour les objects ACTIVATED et calculer les boîtes de collision des objets COLLIDED, tandis que les autres listes servent aux tests de collision.
+
 ### À la destruction
 
 Elle a lieu lorsque l'objet sort du champ de jeu, ou, pour certains ennemis, lorsque l'état `death` est achevé. Dans ce cas, c'est `death_update` qui doit préciser l'exécution de `release`.
@@ -44,10 +46,10 @@ Dans ce cas la méthode `release` est exécutée, dont la principale mission est
 
 ### Liste des flags
 
-* INITIALIZED : True si `object.init()` a été exécuté. Permet surtout de savoir si une entrée dans les tableaux `persistent_objects` et `temporary_objects` est libre
-* ACTIVATED : True si `object.activate()` a été exécuté. `object.release()` le remet à False. Lorsqu'il est True, `object.update_function()` sera exécuté à chaque frame
-* DISPLAYABLE : True si l'objet a un sprite. Si c'est le cas, le sprite sera mis à jour. Certains objets n'ont pas de sprites (trous par exemple)
-* COLLIDABLE : True s'il faut gérer les collisions avec l'objet. Un objet peut être DISPLAYABLE mais pas COLLIDABLE (par exemple, la flèche "GO", mais aussi tout simplement un ennemi touché). Un objet peut être COLLIDABLE sans être DISPLAYABLE (trou, marqueur de fin de tableau), et là, va falloir voir comment on calcule les boxes.
+* `INITIALIZED` : True si `object.init()` a été exécuté. Permet surtout de savoir si une entrée dans les tableaux `persistent_objects` et `temporary_objects` est libre
+* `ACTIVATED` : True si `object.activate()` a été exécuté. `object.release()` le remet à False. Lorsqu'il est True, `object.update_function()` sera exécuté à chaque frame
+* `DISPLAYABLE` : True si l'objet a un sprite. Si c'est le cas, le sprite sera mis à jour. Certains objets n'ont pas de sprites (trous par exemple)
+* `COLLIDABLE` : True s'il faut calculer les boîtes de collision de l'objet. Certains objets n'ont pas de boîtes (exemple : la flèche "Go!") ou n'ont pas de sprites, de sorte que leur boîte doit être calculée différemment (exemple : trou, ou sortie). Attention : une frame d'un ennemi peut ne pas avoir de boîte. Ça n'empêche pas l'objet d'avoir COLLIDABLE à True, mais la box dans le TSprite est à None.
 
 ### Quelques exemples
 
